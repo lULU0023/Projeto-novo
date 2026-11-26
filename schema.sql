@@ -46,7 +46,7 @@ create table if not exists public.assets (
   created_at timestamptz not null default now(),
   constraint asset_has_source check (
     (kind='file' and storage_path is not null and external_url is null)
-    or (kind='link' and external_url is not null and storage_path is null)
+    or (kind='link' and external_url ~ '^https?://' and storage_path is null)
   )
 );
 
